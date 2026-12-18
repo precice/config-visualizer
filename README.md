@@ -54,6 +54,14 @@ dot -Tpdf -o graph.pdf graph.dot
 ```
 
 Further options can be used to control the output appearance. Some information can be turned off or merged.
+Communicators are hidden by default. Use `--communicators full` to show them as
+separate nodes or `--communicators merged` to label the connections between
+participants. For example:
+
+```console
+precice-config-visualizer --communicators full -o graph.svg precice-config.xml
+```
+
 For a full list of options, run:
 
 ```

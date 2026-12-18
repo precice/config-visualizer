@@ -5,7 +5,11 @@ import sys
 import pydot
 import os
 
-from preciceconfigvisualizer.common import configFileToDotCode, VisualizerException
+from preciceconfigvisualizer.common import (
+    DEFAULT_COMMUNICATORS,
+    configFileToDotCode,
+    VisualizerException,
+)
 
 
 SUPPORTED_FORMATS = [
@@ -46,8 +50,8 @@ def makeVisualizeParser(add_help: bool = True):
     parser.add_argument(
         "--communicators",
         choices=displayChoices,
-        default="full",
-        help="Verbosity of the displayed of communicators.",
+        default=DEFAULT_COMMUNICATORS,
+        help="Display communicators as nodes (full), edges (merged), or hide them (default).",
     )
     parser.add_argument(
         "--cplschemes",

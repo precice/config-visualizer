@@ -26,6 +26,7 @@ class VisualizerException(Exception):
 
 
 VISIBILITY_TYPE = Literal["full", "merged", "hide"]
+DEFAULT_COMMUNICATORS: VISIBILITY_TYPE = "hide"
 
 
 class VisualizationParameters(TypedDict):
@@ -125,7 +126,7 @@ def configToGraph(
 ) -> pydot.Graph:
     data_access = kwargs.get("data_access", "full")
     data_exchange = kwargs.get("data_exchange", "full")
-    communicators = kwargs.get("communicators", "full")
+    communicators = kwargs.get("communicators", DEFAULT_COMMUNICATORS)
     cplschemes = kwargs.get("cplschemes", "full")
     mappings = kwargs.get("mappings", "full")
 
@@ -173,8 +174,9 @@ def configToGraph(
             )
         return participantClusterName[name]
 
-    m2nCluster = pydot.Cluster("m2n", label=quote("Communicators"))
-    g.add_subgraph(m2nCluster)
+    if communicators == "full":
+        m2nCluster = pydot.Cluster("m2n", label=quote("Communicators"))
+        g.add_subgraph(m2nCluster)
     cplCluster = pydot.Cluster("cpl", label=quote("Coupling Schemes"))
     g.add_subgraph(cplCluster)
 
